@@ -1,0 +1,17 @@
+requests>=2.28
+beautifulsoup4>=4.11
+rich>=13.0
+# Stage 1 reconnaissance -- replaces the old internal crawler
+# (core/discovery/crawler.py, removed). This is a normal pip dependency,
+# not a vendored file: `pip install -r requirements.txt` / `pip install -e .`
+# installs the `spider` console script into this environment the same way
+# it installs `requests`. core/discovery/spider_client.py invokes it;
+# `agent389 --update-spider` upgrades just this one package in place.
+# Extras (optional, not installed by default):
+#   pip install "hellhound-spider[spa]"   -- Playwright/Patchright SPA scanning
+#   pip install "hellhound-spider[dns]"   -- SPF/DMARC/MX DNS intel
+#   pip install "hellhound-spider[full]"  -- spa + dns
+hellhound-spider>=14.0
+# Flask is only needed to run tests/vulnerable_app.py (the local test target),
+# not for Agent389 itself.
+flask>=2.2
